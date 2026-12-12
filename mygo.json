@@ -1,0 +1,24 @@
+{
+  "name": "Tunely",
+  "identifier": "com.tunely.app",
+  "version": "0.1.0",
+  "main": "./cmd",
+  "out": "dist",
+  "macos": {
+    "infoPlist": {
+      "LSUIElement": true
+    }
+  },
+  "linux": {
+    "webview": false,
+    "depends": {
+      "deb": ["libayatana-appindicator3-1"],
+      "rpm": ["libayatana-appindicator-gtk3"],
+      "arch": ["libayatana-appindicator"]
+    }
+  },
+  "updates": {
+    "publicKey": "laszg9f2zldr5ki4XlBUnM5Hjie1j4dVw+Y6r1+JMc8=",
+    "github": "mengdu/tunely"
+  }
+}

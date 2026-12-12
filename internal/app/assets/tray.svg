@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="100 100 1060 1060" fill="currentColor">
+  <!-- The app logo's folded T, simplified for a 16-point template icon. -->
+  <path d="M387 262H906C1034 262 1118 380 1118 480C1118 392 908 350 775 416C670 475 625 568 625 708V973C625 1025 610 1044 558 1044H475C423 1044 408 1025 408 973V637C408 580 390 557 346 557H170C132 557 128 542 133 480C143 327 229 262 387 262Z"/>
+  <!-- The arrow remains separate from the fold so it reads at small sizes. -->
+  <path d="M712 721H1040M913 591L1048 721L913 851" fill="none" stroke="currentColor" stroke-width="94" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

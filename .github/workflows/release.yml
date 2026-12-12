@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  draft-release:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate release configuration
+        env:
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version mygo.json)" || {
+            echo "::error::Tag must match v<version> in mygo.json."
+            exit 1
+          }
+          test "$(jq -r .updates.github mygo.json)" = "$GITHUB_REPOSITORY" || {
+            echo "::error::updates.github must match this repository."
+            exit 1
+          }
+          test -n "$MYGO_UPDATER_PRIVATE_KEY" || {
+            echo "::error::Set the MYGO_UPDATER_PRIVATE_KEY repository secret."
+            exit 1
+          }
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if draft=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft); then
+            test "$draft" = true || {
+              echo "::error::This release is already published. Use a new version."
+              exit 1
+            }
+          else
+            args=(--draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes)
+            version="${GITHUB_REF_NAME%%+*}"
+            if [[ "$version" == *-* ]]; then
+              args+=(--prerelease)
+            fi
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" "${args[@]}"
+          fi
+  build:
+    needs: draft-release
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      # MyGo merges the shared SHA256SUMS asset on upload. Serialize uploads
+      # so another platform cannot overwrite that merge with an older copy.
+      max-parallel: 1
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            platform: darwin/arm64,darwin/amd64
+          - name: Windows
+            os: ubuntu-latest
+            platform: windows/amd64,windows/arm64
+          - name: Linux
+            os: ubuntu-latest
+            platform: linux/amd64,linux/arm64
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install NSIS for Windows installers
+        if: matrix.name == 'Windows'
+        run: sudo apt-get update && sudo apt-get install -y nsis
+      - name: Build and upload packages and signed updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+          MYGO_PLATFORMS: ${{ matrix.platform }}
+        run: go tool mygo build -platform "$MYGO_PLATFORMS" -upload

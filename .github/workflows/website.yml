@@ -1,0 +1,45 @@
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish website to gh-pages
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check website files
+        run: |
+          test -s website/index.html
+          test -s website/style.css
+          test -s website/script.js
+          test -s website/assets/icon.png
+          test -s website/assets/preview.png
+          test -s website/assets/preview-light.png
+          node --check website/script.js
+      # Pages source: Deploy from a branch → gh-pages → / (root).
+      - name: Publish static files
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_branch: gh-pages
+          publish_dir: ./website
+          enable_jekyll: false

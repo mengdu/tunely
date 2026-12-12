@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c111c">
+  <meta name="description" content="Tunely is a lightweight, native SSH tunnel manager for macOS, Windows, and Linux. Manage local, remote, and SOCKS5 forwarding from one quiet place.">
+  <meta property="og:title" content="Tunely — Your tunnels. One quiet place.">
+  <meta property="og:description" content="A small, native home for your SSH connections. Local, remote, and SOCKS5 forwarding, without the terminal juggling.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mengdu.github.io/tunely/assets/icon.png">
+  <title>Tunely — Your tunnels. One quiet place.</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <script>
+    try {
+      const saved = localStorage.getItem('tunely-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="./" aria-label="Tunely home"><img src="assets/icon.png" width="36" height="36" alt="">Tunely</a>
+    <nav aria-label="Main navigation">
+      <a class="features-link" href="#features">Features</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg>
+      </button>
+      <a class="github-link" href="https://github.com/mengdu/tunely">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A SMALL APP. A STEADY CONNECTION.</p>
+        <img class="hero-icon" src="assets/icon.png" width="88" height="88" alt="Tunely app icon">
+        <h1 id="hero-title">Your tunnels.<br><span>One quiet place.</span></h1>
+        <p class="hero-description">A native home for your SSH connections.<br>Reach your databases, share a local service, or open a proxy. Keep it all a switch away.</p>
+        <details class="download-picker">
+          <summary class="button primary"><span data-download-label>Download Tunely</span><svg class="download-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="download-menu" aria-label="Download Tunely">
+            <p class="release-status" role="status">Choose an installer from the latest release.</p>
+            <div class="release-assets"></div>
+            <a class="all-platforms-link" href="#all-downloads">All platforms & architectures <span aria-hidden="true">↓</span></a>
+            <a class="all-releases" href="https://github.com/mengdu/tunely/releases/latest">Downloads on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <p class="fine-print">Free & open source <span>·</span> macOS, Windows & Linux</p>
+      </div>
+      <figure class="preview">
+        <div class="preview-label"><span class="status-dot" aria-hidden="true"></span> CONNECTED, AT A GLANCE <span class="preview-tag">Native UI</span></div>
+        <img class="preview-dark" src="assets/preview.png" width="1040" height="1120" alt="Tunely in dark mode showing an SSH server with PostgreSQL, ClickHouse, and SOCKS5 forwards, individual switches, and traffic indicators" fetchpriority="high">
+        <img class="preview-light" src="assets/preview-light.png" width="1040" height="1120" alt="Tunely in light mode showing an SSH server with PostgreSQL, ClickHouse, and SOCKS5 forwards, individual switches, and traffic indicators" fetchpriority="high">
+        <figcaption>Every server. Every forward. Right where you left it.</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="features wrap" aria-labelledby="features-title">
+      <div class="section-heading"><p class="eyebrow">THREE WAYS THROUGH</p><h2 id="features-title">A connection for every direction.</h2><p>The SSH forwarding you already know, with a little less setup.</p></div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">L → R</span>
+          <h3>Bring remote closer.</h3>
+          <p>Reach a database or internal service through your SSH server with a local forward.</p>
+          <div class="route"><span>Your computer</span><span aria-hidden="true">→</span><span>Remote service</span></div>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">R → L</span>
+          <h3>Give local a way out.</h3>
+          <p>Listen on your SSH server and forward connections back to a service on your computer.</p>
+          <div class="route"><span>SSH server</span><span aria-hidden="true">→</span><span>Local service</span></div>
+        </article>
+        <article class="feature">
+          <span class="feature-symbol" aria-hidden="true">SOCKS5</span>
+          <h3>Take another route.</h3>
+          <p>Start a local SOCKS5 proxy and send TCP connections through your SSH server.</p>
+          <div class="route"><span>Your app</span><span aria-hidden="true">→</span><span>SSH proxy</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="everyday wrap" aria-labelledby="everyday-title">
+      <div class="everyday-heading"><p class="eyebrow">SETTLES INTO YOUR WORKDAY</p><h2 id="everyday-title">Close the window.<br>Keep the connection.</h2><p>Tunely stays in your menu bar or system tray, ready when you need it.</p><a class="text-link" href="https://github.com/mengdu/tunely#usage">See how it works <span aria-hidden="true">↗</span></a></div>
+      <dl class="details-list">
+        <div><dt><span aria-hidden="true">01</span> Your connections, in order.</dt><dd>Manage multiple servers, drag to reorder, and toggle each forward independently.</dd></div>
+        <div><dt><span aria-hidden="true">02</span> Know what's moving.</dt><dd>See traffic totals and activity lights, with optional upload and download speeds in the menu bar.</dd></div>
+        <div><dt><span aria-hidden="true">03</span> Ready for the next session.</dt><dd>Saved settings, host key verification, and automatic reconnection. Passwords stay in memory.</dd></div>
+      </dl>
+    </section>
+
+    <section id="download" class="download wrap" aria-labelledby="download-title">
+      <img src="assets/icon.png" width="68" height="68" alt="" loading="lazy">
+      <p class="eyebrow">LESS TYPING. MORE CONNECTING.</p>
+      <h2 id="download-title">Make room for Tunely.</h2>
+      <p>A small tool for the connections you use every day.</p>
+      <details class="download-picker">
+        <summary class="button primary"><span data-download-label>Download Tunely</span><svg class="download-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="download-menu" aria-label="Download Tunely">
+          <p class="release-status" role="status">Choose an installer from the latest release.</p>
+          <div class="release-assets"></div>
+          <a class="all-platforms-link" href="#all-downloads">All platforms & architectures <span aria-hidden="true">↓</span></a>
+          <a class="all-releases" href="https://github.com/mengdu/tunely/releases/latest">Downloads on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <p class="fine-print" id="release-status" role="status">Free & open source · macOS, Windows & Linux</p>
+      <details class="all-downloads" id="all-downloads">
+        <summary>All platforms & architectures</summary>
+        <div class="download-platforms">
+        <div class="platform-download"><h3>macOS</h3><p>Disk image · .dmg</p><div class="download-options">
+          <a class="button primary" data-download="darwin-arm64" href="https://github.com/mengdu/tunely/releases/latest" aria-label="Download Tunely for macOS, Apple Silicon">Apple Silicon <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <a class="button secondary" data-download="darwin-amd64" href="https://github.com/mengdu/tunely/releases/latest" aria-label="Download Tunely for macOS, Intel">Intel Mac <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div></div>
+        <div class="platform-download"><h3>Windows</h3><p>Installer · .exe</p><div class="download-options">
+          <a class="button primary" data-download="windows-amd64" href="https://github.com/mengdu/tunely/releases/latest" aria-label="Download Tunely for Windows, x64">x64 <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <a class="button secondary" data-download="windows-arm64" href="https://github.com/mengdu/tunely/releases/latest" aria-label="Download Tunely for Windows, ARM64">ARM64 <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div></div>
+        <div class="platform-download"><h3>Linux</h3><p>Debian / Ubuntu · .deb</p><div class="download-options">
+          <a class="button primary" data-download="linux-amd64" href="https://github.com/mengdu/tunely/releases/latest" aria-label="Download Tunely for Linux, x64, Debian package">x64 <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <a class="button secondary" data-download="linux-arm64" href="https://github.com/mengdu/tunely/releases/latest" aria-label="Download Tunely for Linux, ARM64, Debian package">ARM64 <svg class="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div></div>
+        </div>
+        <a class="text-link" href="https://github.com/mengdu/tunely/releases">All releases, Linux RPM & archives <span aria-hidden="true">↗</span></a>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="./"><img src="assets/icon.png" width="26" height="26" alt="">Tunely</a><p>Built with Go & <a href="https://mygo.egoist.dev/">MyGo</a>.</p><div><a href="https://github.com/mengdu/tunely">Source</a><a href="https://github.com/mengdu/tunely/blob/main/LICENSE">MIT License</a></div></footer>
+</body>
+</html>
